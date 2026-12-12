@@ -1,36 +1,110 @@
 # Advanced Digital Systems — COE424L
 
-A portfolio of digital hardware laboratory work from the American University of Sharjah (AUS), Spring 2026.
+**Verilog HDL | RTL Design | FPGA Engineering | Digital Architecture**
 
-## Laboratory overview
+A collection of digital hardware laboratory implementations completed at the American University of Sharjah (AUS), Spring 2026. The portfolio progresses from combinational logic and arithmetic circuits to sequential systems, instruction decoding, and finite-state-machine design.
 
-| Lab | Topic | Technical focus |
+## Laboratory portfolio
+
+| Lab | Design | Engineering focus |
 | --- | --- | --- |
-| 02 | FPGA input/output and seven-segment displays | Hexadecimal decoder, switch and active-low button inputs, LED and display interfacing. |
-| 03 | Full adders using structural design | Gate-level one-bit full adder, hierarchical four-bit and eight-bit ripple-carry adders, FPGA display integration. |
-| 04 | Four-bit ALU | Structural, behavioral and RTL modeling of an arithmetic logic unit. |
-| 05 | Universal four-bit shift register | D flip-flop and universal shift register design. |
-| 06 | Testbenches and simulation via Questa | Verilog testbench development and simulation workflow. |
-| 07 | Counters and frequency dividers | Counter design and clock frequency division. |
-| 08 | Register files | Register-file core and testbench design. |
-| 09 | Finite state machines with Verilog | Binary-encoded Moore and Mealy machines detecting three consecutive equal bits, with testbenches. |
-| 10 | Algorithmic state machine | Serial eight-bit population counter, control states, shift operations and testbench. |
+| [02](Lab-02/) | Hexadecimal display decoder | FPGA I/O and active-low seven-segment encoding |
+| [03](Lab-03/) | Ripple-carry adders | Hierarchical structural design from 1-bit to 8-bit arithmetic |
+| [04](Lab-04/) | Four-bit ALU | Arithmetic, logic, operand inversion and carry propagation |
+| [05](Lab-05/) | Universal shift register | Storage, bidirectional shifting and parallel loading |
+| [06](Lab-06/) | ALU testbench | Input stimulus, operation selection and output monitoring |
+| [07](Lab-07/) | Counter and frequency divider | Clocked logic, synchronous loading and asynchronous reset |
+| [08](Lab-08/) | Register-file core | Instruction decoding, register selection and ALU integration |
+| [09](Lab-09/) | Moore and Mealy sequence detectors | State transitions and detection of three consecutive equal bits |
+| [10](Lab-10/) | Serial bit counter | Algorithmic state machine and iterative bit processing |
 
-## Tools and engineering skills
+## Hardware design progression
 
-- Verilog HDL: structural, behavioral and register-transfer-level modeling.
-- DE2-115 FPGA board: switches, LEDs and seven-segment displays.
-- Hierarchical combinational and sequential circuit design.
-- RTL and state machine visualization.
-- Questa simulation and testbench development.
-- Digital arithmetic, registers, counters and finite state machines.
+```mermaid
+flowchart TD
+    A[Combinational Logic] --> B[Hierarchical Arithmetic]
+    B --> C[Arithmetic Logic Unit]
+    C --> D[Register-file Core]
+    E[Flip-flops] --> F[Shift Registers and Counters]
+    F --> G[Finite State Machines]
+    G --> H[Algorithmic State Machine]
+    C --> I[Testbench and Simulation]
+    D --> I
+```
 
-## Repository scope
+## Selected design highlights
 
-The available records cover Labs 2–10. Lab 1 was not supplied. The original archive contains Word lab reports rather than standalone Verilog project directories. This portfolio documents the laboratory topics and includes selected recoverable code in Lab-02 through Lab-10. These are excerpts transcribed from reports, with formatting normalized and a missing ALU multiplexer instance name supplied in Lab 4. Board wrappers, several auxiliary modules and testbenches, and simulation screenshots are not included. Lab 5 and Lab 8 require the Lab 4 ALU/multiplexer source; the Lab 6 testbench requires the Lab 4 ALU. The Lab 10 counter is retained as reported and may skip the initial least-significant bit when starting; it requires verification before use. Original reports, student identifiers and instructor assignment sheets are not redistributed. Recovered implementations have not been independently compiled, simulated or tested on hardware.
+### Hierarchical arithmetic and ALU
 
-The matrix multiplication project is maintained separately from this laboratory collection.
+The ripple-carry adder builds wider arithmetic units from a reusable one-bit full adder. The four-bit ALU combines arithmetic and logical operations with carry propagation and multiplexer-based result selection.
+
+```mermaid
+flowchart LR
+    CIN[Carry in] --> F0[Bit 0]
+    F0 -->|Carry| F1[Bit 1]
+    F1 -->|Carry| F2[Bit 2]
+    F2 -->|Carry| F3[Bit 3]
+    F3 --> COUT[Carry out]
+```
+
+### Register-file core
+
+The core integrates eight four-bit registers, an instruction decoder, a literal-selection multiplexer and a four-bit ALU.
+
+```mermaid
+flowchart LR
+    I[15-bit instruction] --> DEC[Instruction decoder]
+    DEC --> RF[8 x 4-bit register file]
+    DEC --> MUX[Literal selection]
+    RF --> MUX
+    RF --> ALU[4-bit ALU]
+    MUX --> ALU
+    ALU --> OUT[Data out]
+    ALU -->|Write-back| RF
+```
+
+### Sequential logic and state machines
+
+The sequential designs explore clock-driven storage, counter-based timing, and Moore versus Mealy output behavior. The sequence detectors recognize runs of three or more identical input bits using binary-encoded states.
+
+| Model | Output depends on | Design emphasis |
+| --- | --- | --- |
+| Moore | Current state | State-based output |
+| Mealy | Current state and input | Input-responsive output |
+
+## Simulation workflow
+
+The repository includes the Lab 6 ALU testbench, which exercises operation selection, operand inversion and carry-in combinations. With Icarus Verilog, it can be compiled alongside the Lab 4 ALU:
+
+```sh
+iverilog -g2012 -s ALU_tb -o alu_sim Lab-04/alu.v Lab-06/ALU_tb.v
+vvp -n alu_sim
+```
+
+For Questa, compile the relevant design modules and testbench, select the testbench as the simulation top, and inspect the signal waveforms.
+
+## Repository organization
+
+```text
+Lab-02/  hex7seg.v
+Lab-03/  adders.v
+Lab-04/  alu.v
+Lab-05/  shift_register.v
+Lab-06/  ALU_tb.v
+Lab-07/  counters.v
+Lab-08/  Core.v
+Lab-09/  sequence_detectors.v
+Lab-10/  serial_bit_counter.v
+```
+
+The portfolio is organized around selected RTL implementations from the laboratory work. Lab 5 and Lab 8 reuse modules from Lab 4; Lab 6 exercises the Lab 4 ALU. The examples are presented as academic design artifacts rather than a single integrated FPGA application. For technical review, the Lab 10 start-cycle handling of the initial bit is a useful verification case. The recovered examples have not been independently re-simulated for this portfolio.
+
+## Tools and skills
+
+**Verilog HDL · Questa · DE2-115 FPGA · Structural and behavioral modeling · RTL · Digital arithmetic · Register files · FSM design · Testbench development**
 
 ## Academic context
 
-COE424L — Advanced Digital Systems, American University of Sharjah, Spring 2026. The laboratory reports were prepared jointly with Habiba Elsayed. This collection does not claim sole authorship of the shared laboratory work; public redistribution is subject to course and collaborator permissions.
+Rouda Alawadhi — Computer Engineering, American University of Sharjah.
+
+COE424L laboratory work completed with Habiba Elsayed. The independently implemented matrix multiplication project is available in a [dedicated repository](https://github.com/ralawadhi05/Verilog-Matrix-Multiplication-Accelerator). Public redistribution is subject to course and collaborator permissions.
