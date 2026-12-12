@@ -1,0 +1,16 @@
+# Quartus generated files
+db/
+incremental_db/
+output_files/
+*.sof
+*.pof
+*.rpt
+*.qws
+# Questa simulation outputs
+work/
+*.wlf
+transcript
+*.vcd
+# System files
+.DS_Store
+__MACOSX/
