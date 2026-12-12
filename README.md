@@ -97,7 +97,7 @@ Lab-09/  sequence_detectors.v
 Lab-10/  serial_bit_counter.v
 ```
 
-The portfolio is organized around selected RTL implementations from the laboratory work. Lab 5 and Lab 8 reuse modules from Lab 4; Lab 6 exercises the Lab 4 ALU. The examples are presented as academic design artifacts rather than a single integrated FPGA application. For technical review, the Lab 10 start-cycle handling of the initial bit is a useful verification case. The recovered examples have not been independently re-simulated for this portfolio.
+The portfolio is organized around selected RTL implementations from the laboratory work. Lab 5 and Lab 8 reuse modules from Lab 4; Lab 6 exercises the Lab 4 ALU. The examples are presented as academic design artifacts rather than a single integrated FPGA application. The Lab 10 start-cycle handling of the initial bit is a useful verification case. The simulation commands above provide a starting point for reviewing the original implementations.
 
 ## Tools and skills
 
