@@ -107,4 +107,4 @@ The portfolio is organized around selected RTL implementations from the laborato
 
 Rouda Alawadhi — Computer Engineering, American University of Sharjah.
 
-COE424L laboratory work completed with Habiba Elsayed. The independently implemented matrix multiplication project is available in a [dedicated repository](https://github.com/ralawadhi05/Verilog-Matrix-Multiplication-Accelerator). Public redistribution is subject to course and collaborator permissions.
+COE424L laboratory work completed with Habiba Elsayed. The independently implemented matrix multiplication project is available in a [dedicated repository](https://github.com/ralawadhi05/Verilog-Matrix-Multiplication-Accelerator). 
