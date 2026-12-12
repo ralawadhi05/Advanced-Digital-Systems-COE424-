@@ -27,7 +27,7 @@ A portfolio of digital hardware laboratory work from the American University of 
 
 ## Repository scope
 
-The available records cover Labs 2–10. Lab 1 was not supplied. The original archive contains Word lab reports rather than standalone Verilog project directories. This portfolio documents the laboratory topics and includes selected recoverable code separately where available. Original reports, student identifiers and instructor assignment sheets are not redistributed. Recovered implementations have not been independently compiled, simulated or tested on hardware.
+The available records cover Labs 2–10. Lab 1 was not supplied. The original archive contains Word lab reports rather than standalone Verilog project directories. This portfolio documents the laboratory topics and includes selected recoverable code in Lab-02 through Lab-10. These are excerpts transcribed from reports, with formatting normalized and a missing ALU multiplexer instance name supplied in Lab 4. Board wrappers, several auxiliary modules and testbenches, and simulation screenshots are not included. Lab 5 and Lab 8 require the Lab 4 ALU/multiplexer source; the Lab 6 testbench requires the Lab 4 ALU. The Lab 10 counter is retained as reported and may skip the initial least-significant bit when starting; it requires verification before use. Original reports, student identifiers and instructor assignment sheets are not redistributed. Recovered implementations have not been independently compiled, simulated or tested on hardware.
 
 The matrix multiplication project is maintained separately from this laboratory collection.
 
